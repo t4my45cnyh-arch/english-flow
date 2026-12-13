@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827"><title>ENGLISH FLOW</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#17202b;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#111827;color:white;padding:28px 20px}.wrap{max-width:900px;margin:auto;padding:0 16px}.brand{font-weight:800;letter-spacing:2px}h1{font-size:clamp(30px,6vw,44px);line-height:1.1;margin:30px 0 8px}header p{color:#cbd5e1;margin:0}main{padding:22px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat,.panel{background:white;border:1px solid #e8ebf0;border-radius:17px;padding:15px}.stat b{display:block;font-size:22px}.muted,small{color:#6b7280;font-size:13px}.tabs,.levels{display:flex;gap:8px;overflow:auto;margin:16px 0}.tab,.level,.secondary{border:1px solid #e8ebf0;background:white;border-radius:11px;padding:10px 13px;font:inherit;white-space:nowrap}.tab.active,.level.active{background:#111827;color:white}.panel h2{margin:0 0 5px}.field{width:100%;padding:13px;border:1px solid #e8ebf0;border-radius:11px;font:inherit}.search{display:flex;gap:8px;margin:15px 0}.primary{background:#315efb;color:white;border:0;border-radius:11px;padding:12px 16px;font-weight:700}.word{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-top:1px solid #e8ebf0}.word strong{font-size:19px}.word small{display:block}.actions{display:flex;gap:7px}.secondary{background:#eef2ff;color:#2445c7;border:0;font-size:14px}.empty{text-align:center;color:#6b7280;padding:20px}.answer{display:block;width:100%;text-align:left;background:white;border:1px solid #e8ebf0;border-radius:11px;padding:13px;margin:8px 0;font:inherit}.lesson{padding:14px 0;border-top:1px solid #e8ebf0;display:flex;justify-content:space-between;gap:10px;align-items:center}.example{background:#eef2ff;border-radius:12px;padding:14px;margin:12px 0}footer{text-align:center;color:#6b7280;padding:25px;font-size:12px}@media(max-width:540px){.search{flex-direction:column}.search button{width:100%}.word{align-items:flex-start}.actions{flex-direction:column}}
+</style></head><body>
+<header><div class="wrap"><div class="brand">ENGLISH FLOW</div><h1>Английский —<br>шаг за шагом.</h1><p>Слова, уроки и практика в одном месте. Бесплатно.</p></div></header>
+<main class="wrap"><div class="stats"><div class="stat"><b id="savedCount">0</b><span class="muted">Мои слова</span></div><div class="stat"><b id="doneCount">0</b><span class="muted">Пройдено уроков</span></div><div class="stat"><b id="levelLabel">A0</b><span class="muted">Уровень</span></div></div>
+<nav class="tabs"><button class="tab active" data-tab="dictionary">Словарь</button><button class="tab" data-tab="saved">Мои слова</button><button class="tab" data-tab="lessons">Уроки A0–C2</button></nav>
+<section id="dictionary" class="panel"><h2>Англо-русский словарь</h2><div class="muted">Ищи слово, слушай произношение и сохраняй полезное.</div><div class="search"><input id="query" class="field" placeholder="Например: apple или яблоко"><button class="primary" id="find">Найти</button></div><div id="results"></div></section>
+<section id="saved" class="panel" hidden><h2>Мой словарь</h2><div id="savedWords"></div></section>
+<section id="lessons" class="panel" hidden><h2>Путь обучения</h2><div class="muted">Выбери уровень. Начни с A0, если только знакомишься с английским.</div><div class="levels" id="levelButtons"></div><div id="lessonList"></div><div id="lessonBody" hidden></div></section>
+</main><footer>ENGLISH FLOW · Бесплатный образовательный проект</footer>
+<script>
+const vocab=[['hello','привет','A0'],['apple','яблоко','A0'],['book','книга','A0'],['water','вода','A0'],['house','дом','A0'],['friend','друг','A0'],['beautiful','красивый','A1'],['journey','путешествие','A1'],['improve','улучшать','A1'],['although','хотя','A2'],['opportunity','возможность','A2'],['environment','окружающая среда','B1']];
+const courses={
+A0:[['Приветствие','hello — привет; good morning — доброе утро.','Hello! My name is Alex.','Переведи hello','привет','пока'],
+['Местоимения','I — я; you — ты/вы; he — он; she — она.','I am a student.','Что означает I?','я','ты'],
+['Глагол to be','I am; you are; he/she is.','She is happy.','I ___ ready.','am','are']],
+A1:[['Present Simple','Для привычек используем начальную форму; с he/she/it добавляем -s.','She works every day.','She ___ English.','speaks','speak'],
+['Артикли a/an','A — перед согласным звуком, an — перед гласным.','a book; an apple.','___ orange','an','a']],
+A2:[['Past Simple','Правильные глаголы обычно получают окончание -ed.','I watched a film yesterday.','Yesterday I ___ football.','played','play']],
+B1:[['Present Perfect','Have/has + третья форма глагола.','I have finished my homework.','She has ___ her work.','finished','finish']],
+B2:[['Second Conditional','If + Past Simple, would + глагол. Для воображаемой ситуации.','If I had time, I would travel.','If I were free, I ___ travel.','would','will']],
+C1:[['Инверсия','В формальном стиле после отрицательных наречий меняется порядок слов.','Never have I seen such a view.','Выбери верный порядок.','Never have I seen it.','Never I have seen it.']],
+C2:[['Оттенки значения','На продвинутом уровне важно учитывать регистр и точный смысл слова.','He was reluctant to comment.','Reluctant означает…','неохотно настроенный','в восторге']]
+};
+let saved=JSON.parse(localStorage.getItem('ef_saved')||'[]'),done=JSON.parse(localStorage.getItem('ef_done')||'[]'),current='A0';
+const $=id=>document.getElementById(id);
+function speak(word){if(window.speechSynthesis){let u=new SpeechSynthesisUtterance(word);u.lang='en-US';speechSynthesis.speak(u)}}
+function savedHas(w){return saved.includes(w[0])}
+function saveWord(word){savedHas([word])?saved=saved.filter(x=>x!==word):saved.push(word);localStorage.setItem('ef_saved',JSON.stringify(saved));renderSearch();renderSaved();stats()}
+function wordRow(w){return `<div class="word"><div><strong>${w[0]}</strong><small>${w[1]} · ${w[2]}</small></div><div class="actions"><button class="secondary" onclick="speak('${w[0]}')">🔊 Слушать</button><button class="secondary" onclick="saveWord('${w[0]}')">${savedHas(w)?'Убрать':'＋ Сохранить'}</button></div></div>`}
+function renderSearch(){let q=$('query').value.toLowerCase().trim();let list=vocab.filter(w=>w[0].includes(q)||w[1].toLowerCase().includes(q));$('results').innerHTML=list.length?list.map(wordRow).join(''):'<div class="empty">Слово не найдено в учебном словаре.</div>'}
+function renderSaved(){$('savedWords').innerHTML=saved.length?vocab.filter(w=>saved.includes(w[0])).map(wordRow).join(''):'<div class="empty">Пока нет сохранённых слов.</div>'}
+function stats(){$('savedCount').textContent=saved.length;$('doneCount').textContent=done.length;$('levelLabel').textContent=current}
+function showTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['dictionary','saved','lessons'].forEach(x=>$(x).hidden=x!==tab);if(tab==='saved')renderSaved();if(tab==='lessons')renderLessons()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));$('find').onclick=renderSearch;$('query').addEventListener('keydown',e=>{if(e.key==='Enter')renderSearch()});
+function renderLessons(){$('levelButtons').innerHTML=Object.keys(courses).map(l=>`<button class="level ${l===current?'active':''}" onclick="chooseLevel('${l}')">${l}</button>`).join('');$('lessonBody').hidden=true;$('lessonList').innerHTML=courses[current].map((l,i)=>`<div class="lesson"><div><b>${i+1}. ${l[0]}</b><br><small>${done.includes(current+'-'+i)?'✓ Пройдено':'Урок · теория и задание'}</small></div><button class="secondary" onclick="openLesson(${i})">Открыть</button></div>`).join('')}
+function chooseLevel(l){current=l;stats();renderLessons()}
+function openLesson(i){let l=courses[current][i];$('lessonBody').hidden=false;$('lessonBody').innerHTML=`<div class="example"><b>${l[0]}</b><p>${l[1]}</p><b>Пример</b><br>${l[2]}</div><b>${l[3]}</b><button class="answer" onclick="answer(${i},true)">${l[4]}</button><button class="answer" onclick="answer(${i},false)">${l[5]}</button><p id="feedback" class="muted"></p>`}
+function answer(i,correct){$('feedback').textContent=correct?'Верно! Урок отмечен как пройденный.':'Пока неверно. Попробуй ещё раз: '+courses[current][i][4];if(correct&&!done.includes(current+'-'+i)){done.push(current+'-'+i);localStorage.setItem('ef_done',JSON.stringify(done));stats();renderLessons()}}
+stats();renderSearch();renderSaved();renderLessons();
+</script></body></html>
