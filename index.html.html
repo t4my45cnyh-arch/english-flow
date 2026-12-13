@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>ENGLISH FLOW — Учим английский</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#17202b;--muted:#6b7280;--accent:#315efb;--line:#e8ebf0;--soft:#eef2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#111827;color:white;padding:28px 20px 24px} .wrap{max-width:980px;margin:auto;padding:0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:2px;font-size:18px}.tag{color:#cbd5e1;font-size:12px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:30px 0 10px;letter-spacing:-1px}header p{color:#cbd5e1;margin:0;max-width:560px}
+main{padding:24px 0 60px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.stat b{display:block;font-size:23px}.stat span,.muted{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}.tab{border:1px solid var(--line);background:white;padding:10px 15px;border-radius:999px;white-space:nowrap;font-weight:650;color:var(--ink)}.tab.active{background:#111827;color:white;border-color:#111827}
+.panel h2{margin:0 0 6px;font-size:21px}.searchrow{display:flex;gap:9px;margin:16px 0}.searchrow input{flex:1;min-width:0}.field{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+button{cursor:pointer;font:inherit}.primary{background:var(--accent);color:white;border:0;border-radius:12px;padding:12px 16px;font-weight:700}.secondary{background:var(--soft);color:#2445c7;border:0;border-radius:10px;padding:9px 12px;font-weight:650}.word{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.word:first-child{border-top:0}.word strong{font-size:19px}.word small{display:block;color:var(--muted)}.actions{display:flex;gap:7px;flex-shrink:0}.empty{padding:24px;text-align:center;color:var(--muted)}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.level{padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:white}.level.active{background:var(--soft);border-color:#b9c7ff;color:#2445c7}
+.quizq{font-size:22px;font-weight:750;margin:20px 0}.answers{display:grid;gap:9px}.answer{padding:13px;border:1px solid var(--line);border-radius:12px;background:white;text-align:left}.answer:active{background:var(--soft)}.feedback{margin-top:12px;font-weight:650;min-height:24px}
+footer{text-align:center;color:var(--muted);padding:24px;font-size:12px}
+@media(max-width:560px){.stats{gap:8px}.stat{padding:12px}.stat b{font-size:19px}.searchrow{flex-direction:column}.searchrow button{width:100%}.word{align-items:flex-start}.actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="top"><div class="brand">ENGLISH FLOW</div><div class="tag">LEARN AT YOUR PACE</div></div><h1>Английский —<br>шаг за шагом.</h1><p>Слова, практика и прогресс в одном месте. Бесплатно и без лишней сложности.</p></div></header>
+<main class="wrap">
+<div class="stats"><div class="stat"><b id="savedCount">0</b><span>Мои слова</span></div><div class="stat"><b id="learnedCount">0</b><span>Изучено сегодня</span></div><div class="stat"><b id="levelLabel">A0</b><span>Текущий уровень</span></div></div>
+<nav class="tabs"><button class="tab active" data-tab="dictionary">Словарь</button><button class="tab" data-tab="mywords">Мои слова</button><button class="tab" data-tab="practice">Практика</button></nav>
+<section id="dictionary" class="panel"><h2>Англо-русский словарь</h2><div class="muted">Найди слово, послушай произношение и сохрани его для повторения.</div>
+<div class="searchrow"><input id="search" class="field" placeholder="Например: apple или яблоко" autocomplete="off"><button class="primary" id="searchBtn">Найти слово</button></div><div id="results"></div></section>
+<section id="mywords" class="panel" hidden><h2>Мой словарь</h2><div class="muted">Слова, которые ты сохранил.</div><div id="savedList" style="margin-top:12px"></div></section>
+<section id="practice" class="panel" hidden><h2>Мини-практика</h2><div class="muted">Выбери перевод английского слова.</div><div class="levels"><button class="level active" data-level="A0">A0</button><button class="level" data-level="A1">A1</button><button class="level" data-level="A2">A2</button></div><div id="quiz"></div></section>
+</main><footer>ENGLISH FLOW · Бесплатный проект для изучения английского</footer>
+<script>
+const words=[
+['hello','привет','хэлоу','A0'],['apple','яблоко','эпл','A0'],['book','книга','бук','A0'],['water','вода','уотэр','A0'],['house','дом','хаус','A0'],['friend','друг','фрэнд','A0'],['beautiful','красивый','бьютифул','A1'],['journey','путешествие','джёрни','A1'],['improve','улучшать','импрув','A1'],['although','хотя','олзоу','A2'],['opportunity','возможность','оппортьюнити','A2'],['environment','окружающая среда','инвайронмент','A2']];
+let saved=JSON.parse(localStorage.getItem('ef_words')||'[]'),learned=Number(localStorage.getItem('ef_learned')||0),level='A0',qIndex=0;
+const $=id=>document.getElementById(id);
+function updateStats(){$('savedCount').textContent=saved.length;$('learnedCount').textContent=learned;$('levelLabel').textContent=level}
+function speak(w){if('speechSynthesis'in window){let u=new SpeechSynthesisUtterance(w);u.lang='en-US';speechSynthesis.speak(u)}}
+function isSaved(w){return saved.some(x=>x[0]===w[0])}
+function row(w){return `<div class="word"><div><strong>${w[0]}</strong><small>${w[1]} · ${w[2]}</small></div><div class="actions"><button class="secondary" onclick="speak('${w[0]}')">🔊</button><button class="secondary" onclick="toggleSave('${w[0]}')">${isSaved(w)?'Убрать':'＋ Сохранить'}</button></div></div>`}
+function renderResults(list){$('results').innerHTML=list.length?list.map(row).join(''):'<div class="empty">Ничего не найдено. Попробуй другое слово.</div>'}
+function search(){let q=$('search').value.trim().toLowerCase();renderResults(words.filter(w=>w[0].includes(q)||w[1].toLowerCase().includes(q)))}
+function toggleSave(word){let w=words.find(x=>x[0]===word);if(isSaved(w))saved=saved.filter(x=>x[0]!==word);else saved.push(w);localStorage.setItem('ef_words',JSON.stringify(saved));updateStats();search();renderSaved()}
+function renderSaved(){$('savedList').innerHTML=saved.length?saved.map(row).join(''):'<div class="empty">Пока нет сохранённых слов. Добавь первое в разделе «Словарь».</div>'}
+function setTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['dictionary','mywords','practice'].forEach(x=>$(x).hidden=x!==tab);if(tab==='mywords')renderSaved();if(tab==='practice')renderQuiz()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));$('searchBtn').onclick=search;$('search').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+document.querySelectorAll('.level').forEach(b=>b.onclick=()=>{level=b.dataset.level;document.querySelectorAll('.level').forEach(x=>x.classList.toggle('active',x===b));updateStats();renderQuiz()});
+function renderQuiz(){let pool=words.filter(w=>w[3]===level);let w=pool[qIndex%pool.length],opts=[w[1],...pool.filter(x=>x!==w).slice(0,3).map(x=>x[1])].sort(()=>Math.random()-.5);$('quiz').innerHTML=`<div class="quizq">${w[0]}</div><div class="answers">${opts.map(o=>`<button class="answer" onclick="checkAnswer(this,'${o.replace(/'/g,"\\'")}','${w[1].replace(/'/g,"\\'")}')">${o}</button>`).join('')}</div><div id="feedback" class="feedback"></div><button class="primary" style="margin-top:14px" onclick="nextQuestion()">Следующее слово →</button>`}
+function checkAnswer(btn,chosen,correct){document.querySelectorAll('.answer').forEach(x=>x.disabled=true);$('feedback').textContent=chosen===correct?'Верно! Отличная работа.':'Пока неверно. Правильный ответ: '+correct;if(chosen===correct){learned++;localStorage.setItem('ef_learned',learned);updateStats()}}
+function nextQuestion(){qIndex++;renderQuiz()}
+updateStats();renderResults(words.filter(w=>w[3]==='A0'));renderSaved();
+</script></body></html>
